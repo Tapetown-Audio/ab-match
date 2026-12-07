@@ -1,0 +1,54 @@
+{
+  "name": "@tapetown-audio/ab-match",
+  "version": "1.0.0",
+  "description": "Zero-dependency ITU-R BS.1770-4 K-weighted loudness analyzer, attenuate-only level matcher, FFT start-offset aligner, WAV reader, and Blind A/B helper.",
+  "author": {
+    "name": "Tapetown Studio (Rasmus Bredvig & Gustav Scheel)",
+    "url": "https://www.tapetownstudio.com/"
+  },
+  "contributors": [
+    {
+      "name": "Rasmus Bredvig",
+      "url": "https://www.tapetownstudio.com/rasmus-bredvig"
+    },
+    {
+      "name": "Gustav Scheel",
+      "url": "https://www.tapetownstudio.com/gustav-scheel"
+    }
+  ],
+  "homepage": "https://ab.tapetownstudio.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tapetown-Audio/ab-match.git",
+    "directory": "packages/core"
+  },
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src/"
+  ],
+  "scripts": {
+    "test": "node --test test/ab-match.test.js"
+  },
+  "keywords": [
+    "audio",
+    "lufs",
+    "itu-r-bs-1770",
+    "ebu-r128",
+    "loudness",
+    "mastering",
+    "mixing",
+    "ab-testing",
+    "blind-test",
+    "wav",
+    "web-audio"
+  ],
+  "license": "MIT"
+}

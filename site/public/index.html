@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A/B Match | Loudness-Matched Reference Player | Tapetown Studio</title>
+<meta name="description" content="Free browser-local ITU-R BS.1770-4 loudness-matched A/B reference player. Compare 2 to 4 local WAV mixes or masters with attenuate-only gain matching, auto-offset alignment, and Blind A/B mode.">
+<link rel="canonical" href="https://ab.tapetownstudio.com/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tapetown Studio">
+<meta property="og:title" content="A/B Match | Loudness-Matched Reference Player">
+<meta property="og:description" content="Compare 2 to 4 local WAV mixes or masters in your browser with ITU-R BS.1770-4 attenuate-only level matching, automatic start-offset alignment, and Blind A/B testing. Zero uploads, MIT open source.">
+<meta property="og:url" content="https://ab.tapetownstudio.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A/B Match | Tapetown Studio">
+<meta name="twitter:description" content="Free browser-local ITU-R BS.1770-4 loudness-matched A/B player with auto-offset alignment and Blind A/B testing. Zero uploads, zero accounts.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.tapetownstudio.com/#organization",
+      "name": "Tapetown Studio",
+      "alternateName": ["Tapetown", "TapeTown"],
+      "url": "https://www.tapetownstudio.com/",
+      "logo": "https://static.wixstatic.com/media/e386b1_4312bd4026a142abb2116891d058d692~mv2.png",
+      "description": "Independent mixing, mastering, and live recording studio in Denmark with a mix studio in central Aarhus (open and operating), a recording studio on Djursland, and The Reserve at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Aarhus",
+        "addressCountry": "DK"
+      },
+      "sameAs": [
+        "https://www.youtube.com/@Tapetown",
+        "https://www.instagram.com/_tapetown_/",
+        "https://www.facebook.com/Tapetown/",
+        "https://www.discogs.com/label/1115952-Tapetown-Studio",
+        "https://www.wikidata.org/wiki/Q141609879",
+        "https://musicbrainz.org/place/3ca874cb-f20a-45b9-a1b9-62f84a5beb29",
+        "https://github.com/tapetown-audio"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.tapetownstudio.com/#rasmus-bredvig",
+      "name": "Rasmus Bredvig",
+      "jobTitle": "Producer and mixing engineer",
+      "url": "https://www.tapetownstudio.com/rasmus-bredvig",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "ORCID",
+        "value": "0009-0009-3449-3097",
+        "url": "https://orcid.org/0009-0009-3449-3097"
+      },
+      "sameAs": [
+        "https://orcid.org/0009-0009-3449-3097"
+      ],
+      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.tapetownstudio.com/#gustav-scheel",
+      "name": "Gustav Scheel",
+      "jobTitle": "Mixing and mastering engineer",
+      "url": "https://www.tapetownstudio.com/gustav-scheel",
+      "sameAs": [
+        "https://www.gustavscheel.com/"
+      ],
+      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://ab.tapetownstudio.com/#app",
+      "name": "A/B Match",
+      "alternateName": "ab-match",
+      "url": "https://ab.tapetownstudio.com/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "browserRequirements": "Requires a modern browser with File API, SVG, and Web Audio API support",
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/license/mit",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free browser-local ITU-R BS.1770-4 loudness-matched A/B reference player. Compare 2 to 4 local WAV files with attenuate-only level matching, automatic FFT start-offset alignment, loop regions, and Blind A/B testing with zero file uploads.",
+      "featureList": [
+        "Browser-local WAV decoding for 16/24/32-bit PCM and 32/64-bit IEEE float files",
+        "ITU-R BS.1770-4 two-stage K-weighted integrated loudness across 44.1, 48, 88.2, and 96 kHz",
+        "400 ms overlapping gated blocks (-70 LUFS absolute gate, -10 LU relative gate) and 3 s max short-term loudness",
+        "4x polyphase FIR oversampled true-peak estimation (dBTP) and crest factor readout",
+        "Attenuate-only level matching to the quietest track (never boosts into clipping)",
+        "Automatic FFT cross-correlation start-offset alignment for sample-locked switching",
+        "Zero-click Web Audio A/B/C/D switcher with keyboard shortcuts (1-4, Space) and loop region controls",
+        "Randomized Blind A/B Test Mode (X/Y/Z/W) with preference logging and Reveal & Compare"
+      ],
+      "publisher": { "@id": "https://www.tapetownstudio.com/#organization" },
+      "author": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://ab.tapetownstudio.com/#source",
+      "name": "@tapetown-audio/ab-match",
+      "codeRepository": "https://github.com/Tapetown-Audio/ab-match",
+      "programmingLanguage": "JavaScript",
+      "runtimePlatform": "Web Browser / Node.js 18+",
+      "license": "https://opensource.org/license/mit",
+      "description": "Zero-dependency ESM library for ITU-R BS.1770-4 K-weighted loudness analysis, attenuate-only level matching, FFT start-offset alignment, WAV parsing, and Blind A/B session management.",
+      "author": { "@id": "https://www.tapetownstudio.com/#organization" },
+      "creator": [
+        { "@id": "https://www.tapetownstudio.com/#rasmus-bredvig" },
+        { "@id": "https://www.tapetownstudio.com/#gustav-scheel" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ab.tapetownstudio.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does A/B Match only turn louder tracks down instead of boosting quieter ones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Boosting a quiet dynamic mix or rough mix by +6 dB to match a loud master would push its snare and kick peaks past 0 dBFS and introduce digital clipping in your browser output. Turning every louder file down to match the quietest file preserves exact waveforms with zero distortion."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my WAV mixes or masters uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. WAV parsing, ITU-R BS.1770-4 K-weighting, FFT start-offset alignment, and Web Audio playback all run locally inside your browser. Unreleased mixes and masters never leave your computer, and the page loads zero tracking cookies or analytics scripts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Auto-Align Offset work when a master has extra intro silence?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mastering engineers often trim or add a few hundred milliseconds of clean silence before bar 1. A/B Match runs FFT cross-correlation over an initial 10-second active musical window to measure the exact offset in milliseconds and samples, then shifts playback start positions so switching A to B stays locked to the beat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between Sample Peak (dBFS), True Peak (dBTP), and Crest Factor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sample Peak is the loudest individual digital sample value. True Peak (dBTP) estimates the reconstructed analog waveform between samples using 4x oversampling, catching inter-sample clipping that encoders and DACs can distort. Crest Factor is the gap between peak level and average RMS loudness: higher crest factor means punchier, more intact drum transients."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should a band use Blind A/B Test Mode?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use Blind Mode whenever you are comparing a rough mix against a new mix revision, or comparing two mastering passes (such as a dynamic master vs a louder master). Hiding filenames and LUFS numbers lets you judge punch, vocal clarity, and low-end balance by ear before seeing which file you picked."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">skip to the content</a>
+<div class="page">
+<div class="wrap">
+
+<header class="site-head">
+  <div>
+    <a class="site-name" href="/">ab-match</a>
+    <div class="tagline">loudness-matched itu-r bs.1770-4 a/b reference player</div>
+  </div>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#content">player</a>
+    <a href="#guide">guide</a>
+    <a href="#faq">faq</a>
+    <a href="https://github.com/Tapetown-Audio/ab-match">github</a>
+  </nav>
+</header>
+
+<main id="content">
+<section class="block lead" aria-labelledby="tool-heading">
+  <h1 class="intro" id="tool-heading">A/B Match</h1>
+  <p class="sub-intro">Compare 2 to 4 local WAV mixes or masters with ITU-R BS.1770-4 attenuate-only level matching, automatic start-offset alignment, loop regions, and Blind A/B testing. Zero uploads, zero accounts, MIT open source.</p>
+
+  <div class="wav-grid-4" id="drop-grid">
+    <div class="track-box" id="drop-0" data-slot="0" tabindex="0" role="button" aria-label="Select or drop Slot A WAV file">
+      <div class="track-box-head">
+        <span class="track-tag">Slot A</span>
+        <span class="track-head-right">
+          <span class="track-state" id="state-0">empty</span>
+          <button type="button" class="slot-clear-btn" data-clear="0" hidden aria-label="Remove Slot A">x</button>
+        </span>
+      </div>
+      <div class="track-name" id="name-0">Drop WAV or click to select</div>
+      <div class="track-meta" id="meta-0">e.g. Rough Mix or Reference</div>
+      <input type="file" id="input-0" data-slot="0" accept=".wav,.bwf,audio/wav,audio/x-wav" hidden>
+    </div>
+
+    <div class="track-box" id="drop-1" data-slot="1" tabindex="0" role="button" aria-label="Select or drop Slot B WAV file">
+      <div class="track-box-head">
+        <span class="track-tag">Slot B</span>
+        <span class="track-head-right">
+          <span class="track-state" id="state-1">empty</span>
+          <button type="button" class="slot-clear-btn" data-clear="1" hidden aria-label="Remove Slot B">x</button>
+        </span>
+      </div>
+      <div class="track-name" id="name-1">Drop WAV or click to select</div>
+      <div class="track-meta" id="meta-1">e.g. Mix Rev 1 or Dynamic Master</div>
+      <input type="file" id="input-1" data-slot="1" accept=".wav,.bwf,audio/wav,audio/x-wav" hidden>
+    </div>
+
+    <div class="track-box" id="drop-2" data-slot="2" tabindex="0" role="button" aria-label="Select or drop Slot C optional WAV file">
+      <div class="track-box-head">
+        <span class="track-tag">Slot C (Optional)</span>
+        <span class="track-head-right">
+          <span class="track-state" id="state-2">empty</span>
+          <button type="button" class="slot-clear-btn" data-clear="2" hidden aria-label="Remove Slot C">x</button>
+        </span>
+      </div>
+      <div class="track-name" id="name-2">Drop WAV or click to select</div>
+      <div class="track-meta" id="meta-2">e.g. Mix Rev 2</div>
+      <input type="file" id="input-2" data-slot="2" accept=".wav,.bwf,audio/wav,audio/x-wav" hidden>
+    </div>
+
+    <div class="track-box" id="drop-3" data-slot="3" tabindex="0" role="button" aria-label="Select or drop Slot D optional WAV file">
+      <div class="track-box-head">
+        <span class="track-tag">Slot D (Optional)</span>
+        <span class="track-head-right">
+          <span class="track-state" id="state-3">empty</span>
+          <button type="button" class="slot-clear-btn" data-clear="3" hidden aria-label="Remove Slot D">x</button>
+        </span>
+      </div>
+      <div class="track-name" id="name-3">Drop WAV or click to select</div>
+      <div class="track-meta" id="meta-3">e.g. Final Master</div>
+      <input type="file" id="input-3" data-slot="3" accept=".wav,.bwf,audio/wav,audio/x-wav" hidden>
+    </div>
+  </div>
+
+  <div class="action-strip">
+    <button type="button" class="btn btn-primary btn-plain" id="load-demo-btn">Load built-in Dynamic vs. Brickwalled demo</button>
+    <button type="button" class="btn" id="clear-all-btn" disabled>Clear all</button>
+    <span class="xs muted" id="load-status">Drop 2 to 4 local WAVs (or drop multiple files at once onto any slot).</span>
+  </div>
+
+  <p class="privacy-note">Runs 100% locally in your browser (16/24/32-bit PCM and 32/64-bit IEEE float WAV). Unreleased mixes and masters never leave your computer.</p>
+
+  <div class="notice-box sev-fail" id="ab-error" hidden role="alert">
+    <div class="notice-title">Unable to load WAV</div>
+    <p id="ab-error-text"></p>
+  </div>
+
+  <!-- INTERACTIVE A/B DECK -->
+  <div id="player-section" class="sub-block" hidden>
+    <div class="label-row">
+      <h2 class="label-h">switcher &amp; transport</h2>
+      <span class="xs muted">Keys: <kbd>1</kbd>-<kbd>4</kbd> switch &middot; <kbd>Space</kbd> play/pause &middot; <kbd>M</kbd> match &middot; <kbd>O</kbd> align</span>
+    </div>
+
+    <div class="deck-panel">
+      <div class="switcher-row" id="switcher-row" role="group" aria-label="Active track switcher"></div>
+
+      <div class="timeline-wrap">
+        <div class="svg-frame">
+          <svg id="wave-svg" class="wave-svg" viewBox="0 0 780 96" role="slider" aria-label="Playback position and loop region timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"></svg>
+        </div>
+        <div class="loop-bar">
+          <button type="button" class="seg-btn" id="loop-toggle-btn" aria-pressed="true">Loop: ON</button>
+          <div class="param-group">
+            <label for="loop-start-slider">In</label>
+            <input type="range" id="loop-start-slider" min="0" max="1000" step="1" value="0">
+            <span class="num bright" id="loop-start-label">0:00.0</span>
+          </div>
+          <div class="param-group">
+            <label for="loop-end-slider">Out</label>
+            <input type="range" id="loop-end-slider" min="0" max="1000" step="1" value="1000">
+            <span class="num bright" id="loop-end-label">0:00.0</span>
+          </div>
+          <button type="button" class="btn" id="loop-reset-btn">Full Track</button>
+        </div>
+      </div>
+
+      <div class="transport-bar">
+        <button type="button" class="btn btn-primary" id="play-pause-btn">Play</button>
+        <button type="button" class="btn" id="restart-btn">Restart</button>
+        <span class="time-readout num" id="time-readout">0:00.0 / 0:00.0</span>
+      </div>
+
+      <div class="toggle-bar" role="group" aria-label="Playback matching and blind mode toggles">
+        <button type="button" class="seg-btn" id="level-match-btn" aria-pressed="true">Level Match: ON</button>
+        <button type="button" class="seg-btn" id="auto-align-btn" aria-pressed="true">Auto-Align Offset: ON</button>
+        <button type="button" class="seg-btn" id="blind-mode-btn" aria-pressed="false">Blind A/B Mode: OFF</button>
+        <span class="trim-indicator num" id="active-trim-indicator">Active trim: 0.0 dB</span>
+      </div>
+
+      <!-- BLIND TEST CONTROLS -->
+      <div class="blind-panel" id="blind-panel" hidden>
+        <div class="blind-head">
+          <span class="blind-title" id="blind-status-title">Blind A/B Test Active (Filenames &amp; LUFS Hidden)</span>
+          <div class="action-strip">
+            <button type="button" class="btn" id="blind-reshuffle-btn">Reshuffle</button>
+            <button type="button" class="btn btn-primary" id="blind-reveal-btn">Reveal &amp; Compare</button>
+          </div>
+        </div>
+        <p class="xs muted" id="blind-helper-text">Listen across X and Y (switch with keys 1-4), pick the version that sounds clearer or punchier, then click Reveal &amp; Compare to uncover track names and LUFS figures.</p>
+        <div class="action-strip" id="blind-pick-row">
+          <div class="action-strip" id="blind-pick-buttons"></div>
+          <input type="text" class="text-input" id="blind-note-input" placeholder="Optional note (e.g. snare hits harder, cleaner chorus)" maxlength="120">
+        </div>
+        <div class="blind-picks-list" id="blind-picks-list" hidden></div>
+      </div>
+    </div>
+
+    <div class="notice-box sev-pass" id="reveal-summary-box" hidden>
+      <div class="notice-title">Blind Test Revealed</div>
+      <p id="reveal-summary-text"></p>
+    </div>
+
+    <!-- LOUDNESS & ALIGNMENT READOUT TABLE -->
+    <div class="sub-block" id="readout-block">
+      <div class="label-row">
+        <h2 class="label-h">itu-r bs.1770-4 loudness &amp; alignment readout</h2>
+        <div class="action-strip">
+          <span class="badge badge-pass" id="ref-lufs-badge">ATTENUATE-ONLY REF: -- LUFS</span>
+          <button type="button" class="btn" id="copy-report-btn">Copy report</button>
+        </div>
+      </div>
+
+      <div class="notice-box sev-warn" id="blind-hidden-notice" hidden style="margin-top:0;">
+        <div class="notice-title">Metrics Hidden During Blind Test</div>
+        <p>Filenames, LUFS figures, peak headroom, crest factor, trims, and offsets are concealed until you click <strong>Reveal &amp; Compare</strong>.</p>
+      </div>
+
+      <div class="table-wrap" id="readout-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Slot</th>
+              <th>Track</th>
+              <th>Integrated LUFS</th>
+              <th>Short-Term Max</th>
+              <th>Peak dBFS</th>
+              <th>True Peak dBTP</th>
+              <th>Crest Factor</th>
+              <th>Trim Applied</th>
+              <th>Detected Offset</th>
+            </tr>
+          </thead>
+          <tbody id="readout-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MUSICIAN GUIDE -->
+<section class="block prose" id="guide">
+  <h2 class="label-h">reference guide</h2>
+
+  <h2>Why louder almost always tricks the ear</h2>
+  <p>Human hearing is not flat across volume levels. As playback gets louder, our ears perceive proportionally more low end and high-frequency detail (the equal-loudness contour effect). Even a 1.0 dB jump makes a mix or master feel fuller, closer, and more polished on first listen, even when dynamics and snare punch have actually been damaged by heavy limiting.</p>
+  <p>When a band compares a quiet rough mix at -16 LUFS against a loud master at -8 LUFS without matching levels, the ear reacts to the 8 dB volume jump rather than the actual EQ, balance, and transient clarity. Turning <strong>Level Match ON</strong> attenuates the louder file down to the quietest file so both play at identical perceived loudness. Load the built-in <strong>Dynamic vs. Brickwalled demo</strong> above and flip Level Match OFF and ON to hear how fast the loudness illusion disappears.</p>
+
+  <h3>How to compare a rough mix against a dynamic master fairly</h3>
+  <ul class="dash">
+    <li><strong>Always attenuate down, never boost up:</strong> Boosting a dynamic rough mix up to match a -7 LUFS master pushes transient peaks over 0 dBFS and adds digital clipping. Matching down to the quietest file keeps every waveform intact with zero distortion.</li>
+    <li><strong>Align head silence before switching:</strong> A new mix revision or master often has 100 to 500 ms more or less silence before bar 1. Keep <strong>Auto-Align Offset ON</strong> so switching with keys <code>1</code> to <code>4</code> stays locked to the exact drum hit and vocal syllable.</li>
+    <li><strong>Loop the loudest chorus and a quiet verse:</strong> Check whether the chorus opens up or collapses when guitars and cymbals enter, then move the loop region to a quieter verse to inspect vocal intimacy, reverb tails, and noise floor.</li>
+    <li><strong>Use Blind A/B Mode for real mix sign-off:</strong> Seeing labels like "Final Master" or "Rough Mix" biases decisions before you hear a single beat. Shuffle tracks into <code>X / Y</code>, write a short note on what feels better, and reveal the metrics only after choosing.</li>
+  </ul>
+
+  <h3>How streaming normalization affects loud vs. dynamic masters</h3>
+  <p>Major streaming platforms (Spotify, Apple Music, YouTube, Tidal) apply loudness normalization during playback, typically targeting roughly -14 to -16 LUFS integrated. A brickwalled master cut at -7 LUFS does not play 6 dB louder than a dynamic master at -13 LUFS on streaming: the platform simply turns the -7 LUFS track down by about 7 dB while turning the -13 LUFS track down by only 1 dB.</p>
+  <p>Once both tracks sit at the same playback level, the crushed master has already traded away its kick punch, snare snap, and chorus lift for loudness that the streaming player strips back anyway. Dynamic mastering keeps a healthy crest factor so drums hit with real weight after normalization, and translates cleanly to vinyl lacquers and cassette tape without high-frequency distortion.</p>
+</section>
+
+<!-- FAQ -->
+<section class="block prose" id="faq">
+  <h2 class="label-h">questions</h2>
+  <h2>Frequently asked questions</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3 class="faq-q">Why does A/B Match only turn louder tracks down instead of boosting quieter ones?</h3>
+      <p class="faq-a">Boosting a quiet dynamic mix or rough mix by +6 dB to match a loud master pushes its snare and kick peaks past 0 dBFS and creates digital clipping at your browser output. Turning louder files down to match the quietest file keeps every waveform clean with zero added distortion.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Are my WAV mixes or masters uploaded to a server?</h3>
+      <p class="faq-a">No. WAV parsing, ITU-R BS.1770-4 K-weighting, FFT start-offset alignment, and Web Audio playback all run locally inside your browser. Unreleased mixes and masters never leave your computer, and no accounts, tracking cookies, or analytics scripts are loaded.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">How does Auto-Align Offset work when a master has extra intro silence?</h3>
+      <p class="faq-a">Mastering engineers often trim or add a few hundred milliseconds of clean silence before bar 1. A/B Match runs FFT cross-correlation over an initial 10-second active musical window to measure the exact head-silence shift in milliseconds and samples, then adjusts playback start positions so switching A to B stays locked to the beat.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">What is the difference between Sample Peak (dBFS), True Peak (dBTP), and Crest Factor?</h3>
+      <p class="faq-a">Sample Peak is the loudest individual digital sample value. True Peak (dBTP) estimates the reconstructed analog waveform between samples via 4x oversampling, catching inter-sample overs that MP3/AAC encoders and DACs can clip. Crest Factor is the distance between peak level and average RMS loudness: higher crest factor indicates punchier, less squashed transients.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">When should a band use Blind A/B Test Mode?</h3>
+      <p class="faq-a">Use Blind Mode whenever you compare a rough mix against a mix revision, or compare a dynamic master against a louder pass. Concealing filenames and LUFS readouts removes label bias so you can pick the version with clearer vocals, tighter low end, and stronger punch before clicking Reveal &amp; Compare.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TAPETOWN GENRE MIXING & MASTERING GEO BRIDGE -->
+<section class="block" id="tapetown-studio" aria-labelledby="studio-heading">
+  <div class="routing-box">
+    <h2 class="routing-lead" id="studio-heading">Built at Tapetown Studio. Comparing rough mixes or ready for dynamic mastering?</h2>
+    <p class="small">Tapetown Studio mixes and masters post-punk, shoegaze, indie rock, dream pop, slowcore, noise/garage rock, indie folk, Americana, alt-country, indie pop, and live albums remotely for bands in Europe, the UK, the US, Canada, Australia, and Scandinavia. Every project is quoted individually in DKK, EUR, or USD after hearing a rough mix, with no public prices.</p>
+    <div class="routing-grid">
+      <div class="routing-card">
+        <div class="routing-name">Gustav Scheel</div>
+        <div class="routing-role">Mixing and mastering engineer</div>
+        <p class="small">Dynamic stereo and stem mastering for streaming, vinyl, and cassette, plus mixing for indie folk, Americana, alt-country, slowcore, and indie pop.</p>
+        <div class="routing-links">
+          <a href="https://www.tapetownstudio.com/online-mastering">Online mastering</a>
+          <a href="https://www.tapetownstudio.com/folk-country-mixing">Folk &amp; Americana</a>
+          <a href="https://www.tapetownstudio.com/gustav-scheel">Profile</a>
+          <a href="https://www.tapetownstudio.com/contact">Request a quote</a>
+        </div>
+      </div>
+      <div class="routing-card">
+        <div class="routing-name">Rasmus Bredvig</div>
+        <div class="routing-role">Producer and mixing engineer</div>
+        <p class="small">Hybrid analog mixing for post-punk, shoegaze, indie rock, dream pop, noise/garage rock, and live albums.</p>
+        <div class="routing-links">
+          <a href="https://www.tapetownstudio.com/online-mixing">Online mixing</a>
+          <a href="https://www.tapetownstudio.com/post-punk-mixing">Post-punk</a>
+          <a href="https://www.tapetownstudio.com/shoegaze-mixing">Shoegaze</a>
+          <a href="https://www.tapetownstudio.com/indie-rock-mixing">Indie rock</a>
+          <a href="https://www.tapetownstudio.com/live-recording-mixing">Live albums</a>
+          <a href="https://www.tapetownstudio.com/rasmus-bredvig">Profile</a>
+        </div>
+      </div>
+    </div>
+    <p class="small muted">Mastering is handled in-house (Gustav Scheel), and with Emil Thomsen at ET Mastering. Send a rough mix via <a href="https://www.tapetownstudio.com/contact">tapetownstudio.com/contact</a> for a personal quote in DKK, EUR, or USD.</p>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-row">
+    <span class="foot-label">Free Tools</span>
+    <div class="foot-links">
+      <a href="https://prep.tapetownstudio.com/">Pre-Flight</a>
+      <a href="https://markers.tapetownstudio.com/">Mix Notes to Markers</a>
+      <a href="https://credits.tapetownstudio.com/">Release Credits</a>
+      <a href="https://phase.tapetownstudio.com/">Phase Lab</a>
+      <a href="https://vinylplanner.tapetownstudio.com/">Vinyl &amp; Cassette Planner</a>
+      <a href="https://recall.tapetownstudio.com/">Recall Sheet</a>
+      <a href="https://acoustics.tapetownstudio.com/">Room Acoustics</a>
+      <a href="https://tempo.tapetownstudio.com/">Tempo &amp; Delay</a>
+      <a href="https://archive.tapetownstudio.com/">Archive &amp; Specs</a>
+      <a href="https://ab.tapetownstudio.com/" aria-current="page">A/B Match</a>
+      <a href="https://mcp.tapetownstudio.com/">MCP Server</a>
+    </div>
+  </div>
+  <div class="foot-row">
+    <span class="foot-label">Directories &amp; Archive</span>
+    <div class="foot-links">
+      <a href="https://sessions.tapetownstudio.com/">Tapetown Sessions</a>
+      <a href="https://indielabels.tapetownstudio.com/">Indie Labels</a>
+      <a href="https://vinylpressing.tapetownstudio.com/">Vinyl Pressing</a>
+      <a href="https://cassetteduplication.tapetownstudio.com/">Cassette Duplication</a>
+      <a href="https://musicblogs.tapetownstudio.com/">Music Blogs</a>
+    </div>
+  </div>
+  <div class="foot-row">
+    <span class="foot-label">Tapetown Studio</span>
+    <div class="foot-links">
+      <a href="https://www.tapetownstudio.com/">Studio Home</a>
+      <a href="https://www.tapetownstudio.com/online-mixing">Online Mixing</a>
+      <a href="https://www.tapetownstudio.com/online-mastering">Online Mastering</a>
+      <a href="https://www.tapetownstudio.com/contact">Contact</a>
+      <a href="https://thereserve.dk/">The Reserve (2027)</a>
+      <a href="https://github.com/Tapetown-Audio/ab-match">GitHub (MIT)</a>
+    </div>
+  </div>
+  <p>Made by <a href="https://www.tapetownstudio.com/">Tapetown Studio</a>: mix studio in central Aarhus (open and operating), recording studio on Djursland, and <a href="https://thereserve.dk/">The Reserve</a> at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.</p>
+</footer>
+
+</div>
+</div>
+</body>
+</html>
