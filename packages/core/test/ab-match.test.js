@@ -20,7 +20,7 @@ import {
 
 /**
  * Generates a calibrated stereo sine wave with peak amplitude in dBFS.
- * Per ITU-R BS.1770-4 / EBU Tech 3341, a stereo 997 Hz / 1 kHz sine with peak -20 dBFS
+ * Per ITU-R BS.1770 / EBU Tech 3341, a stereo 997 Hz / 1 kHz sine with peak -20 dBFS
  * (linear amplitude 0.1 per channel -> 0.5*0.01 + 0.5*0.01 = 0.01 -> -20 dB) measures -20.0 LUFS.
  */
 function makeStereoSine(freqHz, peakDbfs, sampleRate, durationSec) {
@@ -37,8 +37,8 @@ function makeStereoSine(freqHz, peakDbfs, sampleRate, durationSec) {
   return [left, right];
 }
 
-describe("ITU-R BS.1770-4 K-weighted loudness analyzer", () => {
-  it("matches official ITU-R BS.1770-4 48 kHz biquad table coefficients", () => {
+describe("ITU-R BS.1770 K-weighted loudness analyzer", () => {
+  it("matches official ITU-R BS.1770 48 kHz biquad table coefficients", () => {
     const { preFilter, rlbFilter } = computeKWeightingCoefficients(48000);
     assert.ok(Math.abs(preFilter.b0 - 1.53512485958697) < 1e-11);
     assert.ok(Math.abs(preFilter.b1 - -2.69169618940638) < 1e-11);

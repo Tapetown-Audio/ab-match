@@ -2,7 +2,7 @@
   "name": "ab-match",
   "version": "1.0.0",
   "private": true,
-  "description": "Zero-dependency ITU-R BS.1770-4 loudness analyzer, attenuate-only level matcher, FFT start-offset aligner, and browser A/B reference player (@tapetown-audio/ab-match) by Tapetown Studio.",
+  "description": "Zero-dependency ITU-R BS.1770 loudness analyzer, attenuate-only level matcher, FFT start-offset aligner, and browser A/B reference player (@tapetown-audio/ab-match) by Tapetown Studio.",
   "type": "module",
   "scripts": {
     "test": "node --test packages/core/test/ab-match.test.js",

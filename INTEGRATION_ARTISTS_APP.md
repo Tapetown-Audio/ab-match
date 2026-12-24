@@ -85,7 +85,7 @@ export function useAbMatchPlayer(tracks: RevisionTrack[]) {
     gainsRef.current = [];
   }, []);
 
-  // Decode audio URLs once per song version set and compute BS.1770-4 loudness + start offsets
+  // Decode audio URLs once per song version set and compute BS.1770 loudness + start offsets
   useEffect(() => {
     let cancelled = false;
     if (tracks.length < 2 || tracks.length > 4) {
@@ -294,7 +294,7 @@ export function RevisionABComparison({
   const ab = useAbMatchPlayer(versions);
   const isBlindHidden = Boolean(ab.blindSession && !ab.blindReveal);
 
-  if (ab.loading) return <p>Measuring ITU-R BS.1770-4 loudness and alignment...</p>;
+  if (ab.loading) return <p>Measuring ITU-R BS.1770 loudness and alignment...</p>;
   if (ab.error) return <p role="alert">{ab.error}</p>;
   if (!ab.analysis) return null;
 

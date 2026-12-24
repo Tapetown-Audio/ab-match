@@ -1,7 +1,7 @@
 {
   "name": "@tapetown-audio/ab-match",
   "version": "1.0.0",
-  "description": "Zero-dependency ITU-R BS.1770-4 K-weighted loudness analyzer, attenuate-only level matcher, FFT start-offset aligner, WAV reader, and Blind A/B helper.",
+  "description": "Zero-dependency ITU-R BS.1770 K-weighted loudness analyzer, attenuate-only level matcher, FFT start-offset aligner, WAV reader, and Blind A/B helper.",
   "author": {
     "name": "Tapetown Studio (Rasmus Bredvig & Gustav Scheel)",
     "url": "https://www.tapetownstudio.com/"

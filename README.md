@@ -1,9 +1,11 @@
 # ab-match (`@tapetown-audio/ab-match`)
 
-**A/B Match** is a zero-dependency ITU-R BS.1770-4 loudness-matched A/B reference player and ESM library built by [Tapetown Studio](https://www.tapetownstudio.com/) in Aarhus, Denmark.
+A/B Match plays two to four versions of a song at the same measured loudness, so the louder one does not win just because it is louder. It turns the louder files down, lines up the starts and has a blind mode that hides names and numbers until you have picked. Use it at [ab.tapetownstudio.com](https://ab.tapetownstudio.com/).
+
+**A/B Match** is a zero-dependency ITU-R BS.1770 loudness-matched A/B reference player and ESM library built by [Tapetown Studio](https://www.tapetownstudio.com/) in Aarhus, Denmark.
 
 - **Web App:** [ab.tapetownstudio.com](https://ab.tapetownstudio.com/)
-- **npm Package:** `@tapetown-audio/ab-match` (ESM + TypeScript `.d.ts`, zero runtime dependencies)
+- **Library:** `@tapetown-audio/ab-match` in this repository (ESM + TypeScript `.d.ts`, zero runtime dependencies). Not published on npm: clone the repository to use it.
 - **License:** MIT
 
 Every measurement and playback pass runs locally inside your browser or Node.js process. Unreleased mixes and masters never leave your computer.
@@ -14,7 +16,7 @@ Even a 1 dB loudness difference tricks human hearing into preferring the louder 
 
 `ab-match` removes loudness bias and intro-silence mismatch in three steps:
 
-1. **ITU-R BS.1770-4 K-Weighted Integrated Loudness (`src/loudness.js`):** Two-stage K-weighting biquad filters (acoustic head-model high-shelf + RLB high-pass) with exact bilinear coefficients computed for any sample rate (`44.1 / 48 / 88.2 / 96 kHz`), 400 ms overlapping gated blocks (75% overlap / 100 ms hop), `-70 LUFS` absolute gate and `-10 LU` relative gate, 3 s max short-term loudness, sample peak (`dBFS`), 4x polyphase FIR oversampled true-peak estimate (`dBTP`), RMS (`dBFS`), and crest factor (`dB`).
+1. **ITU-R BS.1770 K-Weighted Integrated Loudness (`src/loudness.js`):** Two-stage K-weighting biquad filters (acoustic head-model high-shelf + RLB high-pass) with exact bilinear coefficients computed for any sample rate (`44.1 / 48 / 88.2 / 96 kHz`), 400 ms overlapping gated blocks (75% overlap / 100 ms hop), `-70 LUFS` absolute gate and `-10 LU` relative gate, 3 s max short-term loudness, sample peak (`dBFS`), 4x polyphase FIR oversampled true-peak estimate (`dBTP`), RMS (`dBFS`), and crest factor (`dB`).
 2. **Attenuate-Only Level Matching (`src/match.js`):** Matches 2 to 4 tracks down to the quietest track (`trimDb <= 0`). Never adds positive gain and never clips peaks into distortion.
 3. **Automatic Start-Offset Alignment (`src/align.js`):** Lightweight FFT cross-correlation over an initial 10-second active window detects head-silence shifts (such as +200 ms extra silence on a master compared to a rough mix) so switching `A <-> B` stays sample-locked to the beat.
 
@@ -61,7 +63,7 @@ console.log(revealed.latestPick);
 
 | Module | Exports | Purpose |
 | :--- | :--- | :--- |
-| `src/loudness.js` | `analyzeLoudness`, `computeKWeightingCoefficients`, `applyKWeighting`, `measurePeaks`, `getChannelWeights` | ITU-R BS.1770-4 K-weighted loudness, 3 s short-term max, 4x true peak, RMS, and crest factor |
+| `src/loudness.js` | `analyzeLoudness`, `computeKWeightingCoefficients`, `applyKWeighting`, `measurePeaks`, `getChannelWeights` | ITU-R BS.1770 K-weighted loudness, 3 s short-term max, 4x true peak, RMS, and crest factor |
 | `src/match.js` | `computeLevelMatch`, `dbToGain`, `gainToDb`, `MIN_MATCH_TRACKS`, `MAX_MATCH_TRACKS` | Attenuate-only level matching for 2 to 4 tracks (`trimDb <= 0`) |
 | `src/align.js` | `detectStartOffset`, `alignTrackGroup`, `downmixToMono` | FFT cross-correlation head-silence alignment + fine sample refinement |
 | `src/wav.js` | `parseWav`, `encodeWav` | Browser/Node WAV decoder and encoder (16/24/32-bit PCM, 32/64-bit IEEE float, BWF, RF64) |
@@ -78,7 +80,7 @@ Drop-in React and Web Audio integration code for `artists.tapetownstudio.com` is
 Requires Node.js 18+ with zero npm installs:
 
 ```sh
-npm test       # Runs ITU-R BS.1770-4, gating, level-match, +240 ms alignment, Blind A/B, and WAV roundtrip tests
+npm test       # Runs ITU-R BS.1770, gating, level-match, +240 ms alignment, Blind A/B, and WAV roundtrip tests
 npm run build  # Syncs packages/core/src/ -> site/public/core/
 npm run dev    # Builds and serves site/public/ on http://127.0.0.1:8791
 ```

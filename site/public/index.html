@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A/B Match | Loudness-Matched Reference Player | Tapetown Studio</title>
-<meta name="description" content="Free browser-local ITU-R BS.1770-4 loudness-matched A/B reference player. Compare 2 to 4 local WAV mixes or masters with attenuate-only gain matching, auto-offset alignment, and Blind A/B mode.">
+<title>A/B Mixes and Masters at the Same Loudness | A/B Match</title>
+<meta name="description" content="Compare two to four mixes or masters at the same measured loudness, lined up in time, with a blind mode. Free, runs in the browser, nothing is uploaded.">
 <link rel="canonical" href="https://ab.tapetownstudio.com/">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tapetown Studio">
-<meta property="og:title" content="A/B Match | Loudness-Matched Reference Player">
-<meta property="og:description" content="Compare 2 to 4 local WAV mixes or masters in your browser with ITU-R BS.1770-4 attenuate-only level matching, automatic start-offset alignment, and Blind A/B testing. Zero uploads, MIT open source.">
+<meta property="og:title" content="A/B Mixes and Masters at the Same Loudness | A/B Match">
+<meta property="og:description" content="Compare two to four mixes or masters at the same measured loudness, lined up in time, with a blind mode. Free, runs in the browser, nothing is uploaded.">
 <meta property="og:url" content="https://ab.tapetownstudio.com/">
 <meta property="og:image" content="https://ab.tapetownstudio.com/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -19,8 +19,8 @@
 <meta property="og:image:alt" content="A/B Match - Tapetown Studio free browser-local open-source audio tool">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ab.tapetownstudio.com/og-card.png">
-<meta name="twitter:title" content="A/B Match | Tapetown Studio">
-<meta name="twitter:description" content="Free browser-local ITU-R BS.1770-4 loudness-matched A/B player with auto-offset alignment and Blind A/B testing. Zero uploads, zero accounts.">
+<meta name="twitter:title" content="A/B Mixes and Masters at the Same Loudness | A/B Match">
+<meta name="twitter:description" content="Compare two to four mixes or masters at the same measured loudness, lined up in time, with a blind mode. Free, runs in the browser, nothing is uploaded.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/hanken-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,7 +38,7 @@
         "TapeTown"
       ],
       "url": "https://www.tapetownstudio.com/",
-      "logo": "https://static.wixstatic.com/media/e386b1_4312bd4026a142abb2116891d058d692~mv2.png",
+      "logo": "https://ab.tapetownstudio.com/logo.png",
       "description": "Independent mixing, mastering, and live recording studio in Denmark with a mix studio in central Aarhus (open and operating), a recording studio on Djursland, and The Reserve at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.",
       "foundingDate": "2011",
       "address": {
@@ -46,18 +46,6 @@
         "addressLocality": "Aarhus",
         "addressCountry": "DK"
       },
-      "knowsAbout": [
-        "Online mixing",
-        "Online mastering",
-        "Post-punk mixing",
-        "Shoegaze mixing",
-        "Indie rock mixing",
-        "Dream pop mixing",
-        "Slowcore mixing",
-        "Indie folk and Americana mixing",
-        "Live album recording and mixing",
-        "Analog and hybrid audio engineering"
-      ],
       "sameAs": [
         "https://www.youtube.com/@Tapetown",
         "https://www.instagram.com/_tapetown_/",
@@ -125,10 +113,10 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "Free browser-local ITU-R BS.1770-4 loudness-matched A/B reference player. Compare 2 to 4 local WAV files with attenuate-only level matching, automatic FFT start-offset alignment, loop regions, and Blind A/B testing with zero file uploads.",
+      "description": "Compare two to four mixes or masters at the same measured loudness, lined up in time, with a blind mode. Free, runs in the browser, nothing is uploaded.",
       "featureList": [
         "Browser-local WAV decoding for 16/24/32-bit PCM and 32/64-bit IEEE float files",
-        "ITU-R BS.1770-4 two-stage K-weighted integrated loudness across 44.1, 48, 88.2, and 96 kHz",
+        "ITU-R BS.1770 two-stage K-weighted integrated loudness across 44.1, 48, 88.2, and 96 kHz",
         "400 ms overlapping gated blocks (-70 LUFS absolute gate, -10 LU relative gate) and 3 s max short-term loudness",
         "4x polyphase FIR oversampled true-peak estimation (dBTP) and crest factor readout",
         "Attenuate-only level matching to the quietest track (never boosts into clipping)",
@@ -155,7 +143,7 @@
       "programmingLanguage": "JavaScript",
       "runtimePlatform": "Web Browser / Node.js 18+",
       "license": "https://opensource.org/license/mit",
-      "description": "Zero-dependency ESM library for ITU-R BS.1770-4 K-weighted loudness analysis, attenuate-only level matching, FFT start-offset alignment, WAV parsing, and Blind A/B session management.",
+      "description": "Zero-dependency ESM library for ITU-R BS.1770 K-weighted loudness analysis, attenuate-only level matching, FFT start-offset alignment, WAV parsing, and Blind A/B session management.",
       "author": {
         "@id": "https://www.tapetownstudio.com/#organization"
       },
@@ -166,7 +154,10 @@
         {
           "@id": "https://www.tapetownstudio.com/#gustav-scheel"
         }
-      ]
+      ],
+      "targetProduct": {
+        "@id": "https://ab.tapetownstudio.com/#app"
+      }
     },
     {
       "@type": "FAQPage",
@@ -177,7 +168,7 @@
           "name": "Why does A/B Match only turn louder tracks down instead of boosting quieter ones?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Boosting a quiet dynamic mix or rough mix by +6 dB to match a loud master would push its snare and kick peaks past 0 dBFS and introduce digital clipping in your browser output. Turning every louder file down to match the quietest file preserves exact waveforms with zero distortion."
+            "text": "Boosting a quiet dynamic mix or rough mix by +6 dB to match a loud master pushes its snare and kick peaks past 0 dBFS and creates digital clipping at your browser output. Turning louder files down to match the quietest file keeps every waveform clean with zero added distortion."
           }
         },
         {
@@ -185,7 +176,7 @@
           "name": "Are my WAV mixes or masters uploaded to a server?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. WAV parsing, ITU-R BS.1770-4 K-weighting, FFT start-offset alignment, and Web Audio playback all run locally inside your browser. Unreleased mixes and masters never leave your computer, and the page loads zero tracking cookies or analytics scripts."
+            "text": "No. WAV parsing, ITU-R BS.1770 K-weighting, FFT start-offset alignment, and Web Audio playback all run locally inside your browser. Unreleased mixes and masters never leave your computer, and no accounts, tracking cookies, or analytics scripts are loaded."
           }
         },
         {
@@ -193,7 +184,7 @@
           "name": "How does Auto-Align Offset work when a master has extra intro silence?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Mastering engineers often trim or add a few hundred milliseconds of clean silence before bar 1. A/B Match runs FFT cross-correlation over an initial 10-second active musical window to measure the exact offset in milliseconds and samples, then shifts playback start positions so switching A to B stays locked to the beat."
+            "text": "Mastering engineers often trim or add a few hundred milliseconds of clean silence before bar 1. A/B Match runs FFT cross-correlation over an initial 10-second active musical window to measure the exact head-silence shift in milliseconds and samples, then adjusts playback start positions so switching A to B stays locked to the beat."
           }
         },
         {
@@ -201,7 +192,7 @@
           "name": "What is the difference between Sample Peak (dBFS), True Peak (dBTP), and Crest Factor?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sample Peak is the loudest individual digital sample value. True Peak (dBTP) estimates the reconstructed analog waveform between samples using 4x oversampling, catching inter-sample clipping that encoders and DACs can distort. Crest Factor is the gap between peak level and average RMS loudness: higher crest factor means punchier, more intact drum transients."
+            "text": "Sample Peak is the loudest individual digital sample value. True Peak (dBTP) estimates the reconstructed analog waveform between samples via 4x oversampling, catching inter-sample overs that MP3/AAC encoders and DACs can clip. Crest Factor is the distance between peak level and average RMS loudness: higher crest factor indicates punchier, less squashed transients."
           }
         },
         {
@@ -209,7 +200,7 @@
           "name": "When should a band use Blind A/B Test Mode?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use Blind Mode whenever you are comparing a rough mix against a new mix revision, or comparing two mastering passes (such as a dynamic master vs a louder master). Hiding filenames and LUFS numbers lets you judge punch, vocal clarity, and low-end balance by ear before seeing which file you picked."
+            "text": "Use Blind Mode whenever you compare a rough mix against a mix revision, or compare a dynamic master against a louder pass. Concealing filenames and LUFS readouts removes label bias so you can pick the version with clearer vocals, tighter low end, and stronger punch before clicking Reveal & Compare."
           }
         }
       ]
@@ -218,15 +209,15 @@
       "@type": "WebPage",
       "@id": "https://ab.tapetownstudio.com/#webpage",
       "url": "https://ab.tapetownstudio.com/",
-      "name": "A/B Match | Tapetown Studio",
-      "description": "Free browser-local ITU-R BS.1770-4 loudness-matched A/B reference player. Compare 2 to 4 local WAV files with attenuate-only level matching, automatic FFT start-offset alignment, loop regions, and Blind A/B testing with zero file uploads.",
+      "name": "A/B Mixes and Masters at the Same Loudness | A/B Match",
+      "description": "Compare two to four mixes or masters at the same measured loudness, lined up in time, with a blind mode. Free, runs in the browser, nothing is uploaded.",
       "inLanguage": "en",
       "datePublished": "2026-12-06",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-24",
       "isPartOf": {
         "@type": "CollectionPage",
         "@id": "https://tools.tapetownstudio.com/#collection",
-        "name": "Tapetown Audio Free Open-Source Tools",
+        "name": "Free audio tools for recording, mixing and mastering",
         "url": "https://tools.tapetownstudio.com/"
       },
       "primaryImageOfPage": {
@@ -265,45 +256,6 @@
           "item": "https://ab.tapetownstudio.com/"
         }
       ]
-    },
-    {
-      "@type": "HowTo",
-      "@id": "https://ab.tapetownstudio.com/#howto",
-      "name": "How to compare mix revisions or masters at matched ITU-R BS.1770-4 loudness",
-      "description": "Level-match 2 to 4 local WAV versions using attenuate-only K-weighted LUFS trim, auto-align head silence, and audition honestly with Blind A/B mode.",
-      "totalTime": "PT3M",
-      "tool": [
-        {
-          "@type": "HowToTool",
-          "name": "A/B Match (browser-local, zero uploads)"
-        }
-      ],
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Load 2 to 4 mix revisions or masters locally",
-          "text": "Drop up to four WAV files into Slots A through D (or load the built-in Dynamic vs. Brickwalled demo) with zero file uploads."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Enable Level Match and Auto-Align Offset",
-          "text": "Let the BS.1770-4 analyzer attenuate louder tracks down to the quietest track's integrated LUFS (never boosting into clipping) and align any head-silence difference via FFT cross-correlation."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Switch seamlessly between versions or enable Blind A/B",
-          "text": "Press keys 1 through 4 to crossfade click-free between versions, or toggle Blind A/B Mode to hide filenames and metrics so louder versions cannot fool your ears."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Reveal metrics and copy the loudness comparison table",
-          "text": "Exit Blind Mode to compare integrated LUFS, 4x oversampled True Peak (dBTP), Crest Factor, and PLR across all versions."
-        }
-      ]
     }
   ]
 }
@@ -318,7 +270,7 @@
 <header class="site-head">
   <div>
     <a class="site-name" href="/">ab-match</a>
-    <div class="tagline">loudness-matched itu-r bs.1770-4 a/b reference player</div>
+    <div class="tagline">loudness-matched itu-r bs.1770 a/b reference player</div>
   </div>
   <nav class="site-nav" aria-label="Main">
     <a href="#content">player</a>
@@ -330,8 +282,9 @@
 
 <main id="content">
 <section class="block lead" aria-labelledby="tool-heading">
-  <h1 class="intro" id="tool-heading">A/B Match</h1>
-  <p class="sub-intro">Compare 2 to 4 local WAV mixes or masters with ITU-R BS.1770-4 attenuate-only level matching, automatic start-offset alignment, loop regions, and Blind A/B testing. Zero uploads, zero accounts, MIT open source.</p>
+  <h1 class="intro" id="tool-heading">Compare mixes and masters at the same loudness</h1>
+  <p class="sub-intro">A/B Match plays two to four versions of a song at the same measured loudness, so the louder one does not win just because it is louder. It turns the louder files down, lines up the starts and has a blind mode that hides names and numbers until you have picked.</p>
+  <p class="sub-intro">Use it to compare a rough mix with a new mix, a mix with its master, or your master with a reference. The files stay on your computer.</p>
 
   <div class="wav-grid-4" id="drop-grid">
     <div class="track-box" id="drop-0" data-slot="0" tabindex="0" role="button" aria-label="Select or drop Slot A WAV file">
@@ -469,7 +422,7 @@
     <!-- LOUDNESS & ALIGNMENT READOUT TABLE -->
     <div class="sub-block" id="readout-block">
       <div class="label-row">
-        <h2 class="label-h">itu-r bs.1770-4 loudness &amp; alignment readout</h2>
+        <h2 class="label-h">itu-r bs.1770 loudness &amp; alignment readout</h2>
         <div class="action-strip">
           <span class="badge badge-pass" id="ref-lufs-badge">ATTENUATE-ONLY REF: -- LUFS</span>
           <button type="button" class="btn" id="copy-report-btn">Copy report</button>
@@ -520,8 +473,8 @@
   </ul>
 
   <h3>How streaming normalization affects loud vs. dynamic masters</h3>
-  <p>Major streaming platforms (Spotify, Apple Music, YouTube, Tidal) apply loudness normalization during playback, typically targeting roughly -14 to -16 LUFS integrated. A brickwalled master cut at -7 LUFS does not play 6 dB louder than a dynamic master at -13 LUFS on streaming: the platform simply turns the -7 LUFS track down by about 7 dB while turning the -13 LUFS track down by only 1 dB.</p>
-  <p>Once both tracks sit at the same playback level, the crushed master has already traded away its kick punch, snare snap, and chorus lift for loudness that the streaming player strips back anyway. Dynamic mastering keeps a healthy crest factor so drums hit with real weight after normalization, and translates cleanly to vinyl lacquers and cassette tape without high-frequency distortion.</p>
+  <p>Spotify plays music at <a href="https://support.spotify.com/us/artists/article/loudness-normalization/">-14 LUFS by default</a>, and other services do something similar, mostly between -14 and -16 LUFS. A master at -7 LUFS does not play 6 dB louder than one at -13 there: the first is turned down about 7 dB and the second about 1 dB. The <a href="https://loudness.tapetownstudio.com/">streaming loudness tool</a> shows the change for each service.</p>
+  <p>At the same playback level, a heavily limited master has given up kick and snare peaks for loudness the player has taken away again. That is the difference worth listening for.</p>
 </section>
 
 <!-- FAQ -->
@@ -529,8 +482,8 @@
 <!-- ENGINEERING QUICK-REFERENCE TABLE -->
 <section class="block prose" id="loudness-benchmarks-table">
   <h2 class="label-h">reference</h2>
-  <h2>ITU-R BS.1770-4 Loudness &amp; Dynamics Quick Reference</h2>
-  <p>Understanding how integrated loudness (LUFS), True Peak (dBTP), and Peak-to-Loudness Ratio (PLR) behave across genres helps bands judge mix revisions and masters on tone and punch rather than raw playback volume.</p>
+  <h2>ITU-R BS.1770 Loudness &amp; Dynamics Quick Reference</h2>
+  <p>Loudness here is measured as <a href="https://www.itu.int/rec/R-REC-BS.1770">ITU-R BS.1770</a> describes (version 5, November 2023, is the one in force). The ranges are typical, not rules.</p>
   <div class="table-wrap">
     <table class="data-table">
       <thead>
@@ -545,14 +498,14 @@
         <tr>
           <td><strong>Integrated Loudness (LUFS)</strong></td>
           <td>-14 to -8 LUFS (master); -20 to -14 LUFS (unmastered mix)</td>
-          <td>ITU-R BS.1770-4 / EBU R128</td>
+          <td>ITU-R BS.1770 / EBU R128</td>
           <td>Perceived full-track average loudness using K-weighting and -70 LUFS / -10 LU gates.</td>
         </tr>
         <tr>
           <td><strong>True Peak (dBTP)</strong></td>
           <td>-1.0 dBTP ceiling (streaming); -3.0 dBFS+ (pre-master mix)</td>
-          <td>4x oversampled FIR (BS.1770-4)</td>
-          <td>Inter-sample peak height after D/A reconstruction; staying at or below -1.0 dBTP avoids AAC/Ogg clipping.</td>
+          <td>4x oversampled FIR (BS.1770)</td>
+          <td>Inter-sample peak height after D/A reconstruction; staying at or below -1.0 dBTP lowers the risk of clipping after AAC or Ogg encoding.</td>
         </tr>
         <tr>
           <td><strong>PLR (True Peak - Integrated LUFS)</strong></td>
@@ -587,7 +540,7 @@
     </div>
     <div class="faq-item">
       <h3 class="faq-q">Are my WAV mixes or masters uploaded to a server?</h3>
-      <p class="faq-a">No. WAV parsing, ITU-R BS.1770-4 K-weighting, FFT start-offset alignment, and Web Audio playback all run locally inside your browser. Unreleased mixes and masters never leave your computer, and no accounts, tracking cookies, or analytics scripts are loaded.</p>
+      <p class="faq-a">No. WAV parsing, ITU-R BS.1770 K-weighting, FFT start-offset alignment, and Web Audio playback all run locally inside your browser. Unreleased mixes and masters never leave your computer, and no accounts, tracking cookies, or analytics scripts are loaded.</p>
     </div>
     <div class="faq-item">
       <h3 class="faq-q">How does Auto-Align Offset work when a master has extra intro silence?</h3>
@@ -604,84 +557,29 @@
   </div>
 </section>
 
-<!-- TAPETOWN GENRE MIXING & MASTERING GEO BRIDGE -->
+<section class="block prose" id="related-tools">
+  <h2>Other ways to compare and check</h2>
+  <ul class="dash">
+    <li><a href="https://null.tapetownstudio.com/">Null &amp; Delta Lab</a>: hear only what changed between two versions, instead of switching between them.</li>
+    <li><a href="https://loudness.tapetownstudio.com/">Streaming Normalization &amp; Headroom Lab</a>: see how much Spotify, Apple Music and YouTube will turn the master down.</li>
+    <li><a href="https://markers.tapetownstudio.com/">Mix Notes to Markers</a>: turn the notes you wrote while listening into markers in the session.</li>
+  </ul>
+</section>
+
 <section class="block" id="tapetown-studio" aria-labelledby="studio-heading">
   <div class="routing-box">
-    <h2 class="routing-lead" id="studio-heading">Built at Tapetown Studio. Comparing rough mixes or ready for dynamic mastering?</h2>
-    <p class="small">Tapetown Studio mixes and masters post-punk, shoegaze, indie rock, dream pop, slowcore, noise/garage rock, indie folk, Americana, alt-country, indie pop, and live albums remotely for bands in Europe, the UK, the US, Canada, Australia, and Scandinavia. Every project is quoted individually in DKK, EUR, or USD after hearing a rough mix, with no public prices.</p>
-    <div class="routing-grid">
-      <div class="routing-card">
-        <div class="routing-name">Gustav Scheel</div>
-        <div class="routing-role">Mixing and mastering engineer</div>
-        <p class="small">Dynamic stereo and stem mastering for streaming, vinyl, and cassette, plus mixing for indie folk, Americana, alt-country, slowcore, and indie pop.</p>
-        <div class="routing-links">
-          <a href="https://www.tapetownstudio.com/online-mastering">Online mastering</a>
-          <a href="https://www.tapetownstudio.com/folk-country-mixing">Folk &amp; Americana</a>
-          <a href="https://www.tapetownstudio.com/gustav-scheel">Profile</a>
-          <a href="https://www.tapetownstudio.com/contact">Request a quote</a>
-        </div>
-      </div>
-      <div class="routing-card">
-        <div class="routing-name">Rasmus Bredvig</div>
-        <div class="routing-role">Producer and mixing engineer</div>
-        <p class="small">Hybrid analog mixing for post-punk, shoegaze, indie rock, dream pop, noise/garage rock, and live albums.</p>
-        <div class="routing-links">
-          <a href="https://www.tapetownstudio.com/online-mixing">Online mixing</a>
-          <a href="https://www.tapetownstudio.com/post-punk-mixing">Post-punk</a>
-          <a href="https://www.tapetownstudio.com/shoegaze-mixing">Shoegaze</a>
-          <a href="https://www.tapetownstudio.com/indie-rock-mixing">Indie rock</a>
-          <a href="https://www.tapetownstudio.com/live-recording-mixing">Live albums</a>
-          <a href="https://www.tapetownstudio.com/rasmus-bredvig">Profile</a>
-        </div>
-      </div>
-    </div>
-    <p class="small muted">Mastering is handled in-house (Gustav Scheel), and with Emil Thomsen at ET Mastering. Send a rough mix via <a href="https://www.tapetownstudio.com/contact">tapetownstudio.com/contact</a> for a personal quote in DKK, EUR, or USD.</p>
+    <h2 class="routing-lead" id="studio-heading">Mastering at Tapetown Studio</h2>
+    <p class="small">Tapetown Studio does <a href="https://www.tapetownstudio.com/online-mastering">online mastering</a> and mixing for bands in Europe, the UK, the US, Canada and Australia. Mastering is handled in-house (Gustav Scheel), and with Emil Thomsen at ET Mastering. Rasmus Bredvig is producer and mixing engineer, Gustav Scheel mixing and mastering engineer. Every Tapetown project is quoted individually after hearing a rough mix.</p>
+    <p class="small">Before you book: <a href="https://www.tapetownstudio.com/post/mastering-indie-ep-album-before-you-book">what to sort out before mastering an EP or album</a>.</p>
   </div>
 </section>
 </main>
 
 <footer class="site-foot">
   <div class="foot-row">
-    <span class="foot-label">Free Tools</span>
     <div class="foot-links">
-      <a href="https://tools.tapetownstudio.com/">All Tools Hub</a>
-      <a href="https://prep.tapetownstudio.com/">Pre-Flight</a>
-      <a href="https://markers.tapetownstudio.com/">Mix Notes to Markers</a>
-      <a href="https://credits.tapetownstudio.com/">Release Credits</a>
-      <a href="https://phase.tapetownstudio.com/">Phase Lab</a>
-      <a href="https://vinylplanner.tapetownstudio.com/">Vinyl & Cassette Planner</a>
-      <a href="https://recall.tapetownstudio.com/">Recall Sheet</a>
-      <a href="https://acoustics.tapetownstudio.com/">Room Acoustics</a>
-      <a href="https://tempo.tapetownstudio.com/">Tempo Map Extractor</a>
-      <a href="https://archive.tapetownstudio.com/">Session Bag</a>
-      <a href="https://ab.tapetownstudio.com/" aria-current="page">A/B Match</a>
-      <a href="https://null.tapetownstudio.com/">Null & Delta Lab</a>
-      <a href="https://patchbay.tapetownstudio.com/">Patchbay Craft</a>
-      <a href="https://loudness.tapetownstudio.com/">Streaming Normalization</a>
-      <a href="https://ir.tapetownstudio.com/">IR Sweep Lab</a>
-      <a href="https://splits.tapetownstudio.com/">Split Sheet Builder</a>
-      <a href="https://mcp.tapetownstudio.com/">MCP Server</a>
-    </div>
-  </div>
-  <div class="foot-row">
-    <span class="foot-label">Directories &amp; Archive</span>
-    <div class="foot-links">
-      <a href="https://sessions.tapetownstudio.com/">Tapetown Sessions</a>
-      <a href="https://indielabels.tapetownstudio.com/">Indie Labels</a>
-      <a href="https://vinylpressing.tapetownstudio.com/">Vinyl Pressing</a>
-      <a href="https://cassetteduplication.tapetownstudio.com/">Cassette Duplication</a>
-      <a href="https://musicblogs.tapetownstudio.com/">Music Blogs</a>
-    </div>
-  </div>
-  <div class="foot-row">
-    <span class="foot-label">Tapetown Studio</span>
-    <div class="foot-links">
-      <a href="https://www.tapetownstudio.com/">Studio Home</a>
-      <a href="https://www.tapetownstudio.com/online-mixing">Online Mixing</a>
-      <a href="https://www.tapetownstudio.com/online-mastering">Online Mastering</a>
-      <a href="https://www.tapetownstudio.com/contact">Contact</a>
-      <a href="https://thereserve.dk/">The Reserve (2027)</a>
-      <a href="https://github.com/Tapetown-Audio/ab-match">GitHub (MIT)</a>
+      <a href="https://tools.tapetownstudio.com/">All 16 free audio tools</a>
+      <a href="https://github.com/Tapetown-Audio/ab-match">Source code on GitHub (MIT)</a>
     </div>
   </div>
   <p>Made by <a href="https://www.tapetownstudio.com/">Tapetown Studio</a>: mix studio in central Aarhus (open and operating), recording studio on Djursland, and <a href="https://thereserve.dk/">The Reserve</a> at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.</p>
