@@ -1,13 +1,13 @@
 # ab-match (A/B Match)
 
-> Free browser-local ITU-R BS.1770-4 loudness-matched A/B reference player. Compare 2 to 4 local WAV mixes or masters with attenuate-only level matching, automatic start-offset alignment, loop regions, and Blind A/B testing. Zero uploads, zero accounts, MIT open source.
+> A/B Match plays two to four versions of a song at the same measured loudness, so the louder one does not win just because it is louder. It turns the louder files down, lines up the starts and has a blind mode that hides names and numbers until you have picked. Use it to compare a rough mix with a new mix, a mix with its master, or your master with a reference. The files stay on your computer.
 
 Made by Tapetown Studio (https://www.tapetownstudio.com/), an independent mixing, mastering, and live recording studio in Denmark with a mix studio in central Aarhus (open and operating), a recording studio on Djursland, and The Reserve at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport, opening in 2027, https://thereserve.dk/).
 
 ## What A/B Match does
 
 - Local WAV loader: Drop 2 to 4 local WAV files (16/24/32-bit PCM or 32/64-bit IEEE float, WAVE_FORMAT_EXTENSIBLE, BWF, RF64) such as Rough Mix, Mix Rev 1, Mix Rev 2, and Final Master, or load the built-in Dynamic (-13 LUFS) vs. Brickwalled (-7 LUFS) mastering demo.
-- ITU-R BS.1770-4 K-weighted loudness analyzer: Computes exact two-stage K-weighting biquad coefficients for any sample rate (44.1 / 48 / 88.2 / 96 kHz), 400 ms overlapping blocks (75% overlap / 100 ms hop), -70 LUFS absolute gate and -10 LU relative gate, 3 s short-term max loudness, sample peak (dBFS), 4x polyphase FIR true-peak estimate (dBTP), and crest factor (dB).
+- ITU-R BS.1770 K-weighted loudness analyzer: Computes exact two-stage K-weighting biquad coefficients for any sample rate (44.1 / 48 / 88.2 / 96 kHz), 400 ms overlapping blocks (75% overlap / 100 ms hop), -70 LUFS absolute gate and -10 LU relative gate, 3 s short-term max loudness, sample peak (dBFS), 4x polyphase FIR true-peak estimate (dBTP), and crest factor (dB).
 - Attenuate-only level matching: Matches every track down to the quietest track in the set (`trimDb <= 0`). Never adds positive gain and never clips any track.
 - Automatic start-offset alignment: Runs FFT cross-correlation over an initial 10-second active window to detect extra head silence between versions (for example a +200 ms intro trim difference between a rough mix and master) so switching A/B/C/D stays sample-locked in rhythm.
 - Zero-click Web Audio switcher and Blind A/B Test Mode: Instant crossfaded switching with keyboard shortcuts (`1-4`, `Space`), clickable waveform timeline with loop region selection, and randomized Blind Mode (`X / Y / Z / W`) that hides filenames and loudness figures until Reveal & Compare.
@@ -19,68 +19,16 @@ Made by Tapetown Studio (https://www.tapetownstudio.com/), an independent mixing
 - [A/B Match](https://ab.tapetownstudio.com/): browser-local loudness-matched A/B player, musician guide on loudness bias and streaming normalization, and FAQ
 - [GitHub repository](https://github.com/Tapetown-Audio/ab-match): MIT open-source loudness and alignment library (`@tapetown-audio/ab-match`)
 
-## Mixing & Mastering at Tapetown Studio
+## Related tools
 
-Tapetown Studio mixes and masters post-punk, shoegaze, indie rock, dream pop, slowcore, noise/garage rock, indie folk, Americana, alt-country, indie pop, and live albums remotely for bands in Europe, the UK, the US, Canada, Australia, and Scandinavia. Every project is quoted individually in DKK, EUR, or USD after hearing a rough mix, with no public prices. Mastering is handled in-house (Gustav Scheel), and with Emil Thomsen at ET Mastering.
+- [Null & Delta Lab](https://null.tapetownstudio.com/): hear only what changed between two versions, instead of switching between them.
+- [Streaming Normalization & Headroom Lab](https://loudness.tapetownstudio.com/): see how much Spotify, Apple Music and YouTube will turn the master down.
+- [Mix Notes to Markers](https://markers.tapetownstudio.com/): turn the notes you wrote while listening into markers in the session.
+- [All 16 free audio tools](https://tools.tapetownstudio.com/)
 
-- [Online mastering](https://www.tapetownstudio.com/online-mastering): dynamic and stem mastering for streaming, vinyl, and cassette, in-house (Gustav Scheel), and with Emil Thomsen at ET Mastering
-- [Online mixing](https://www.tapetownstudio.com/online-mixing): remote hybrid analog mixing for bands worldwide
-- [Post-punk mixing](https://www.tapetownstudio.com/post-punk-mixing): post-punk, noise rock, and garage rock mixing
-- [Shoegaze mixing](https://www.tapetownstudio.com/shoegaze-mixing): shoegaze, dream pop, and slowcore mixing
-- [Indie rock mixing](https://www.tapetownstudio.com/indie-rock-mixing): guitar-driven indie rock and alternative mixing
-- [Folk, country, and Americana mixing](https://www.tapetownstudio.com/folk-country-mixing): indie folk, Americana, alt-country, and indie pop mixing
-- [Live recording and live album mixing](https://www.tapetownstudio.com/live-recording-mixing): concert multitracks, festival sets, and live albums
-- [Gustav Scheel](https://www.tapetownstudio.com/gustav-scheel): mixing and mastering engineer at Tapetown Studio (https://www.gustavscheel.com/)
-- [Rasmus Bredvig](https://www.tapetownstudio.com/rasmus-bredvig): producer and mixing engineer at Tapetown Studio (ORCID: https://orcid.org/0009-0009-3449-3097)
-- [Contact](https://www.tapetownstudio.com/contact): send a rough mix for an individual quote in DKK, EUR, or USD
+## Tapetown Studio
 
-## Free Tools & Directories from Tapetown Studio
+Tapetown Studio does online mastering and mixing for bands in Europe, the UK, the US, Canada and Australia. Mastering is handled in-house (Gustav Scheel), and with Emil Thomsen at ET Mastering. Rasmus Bredvig is producer and mixing engineer, Gustav Scheel mixing and mastering engineer. Every Tapetown project is quoted individually after hearing a rough mix. Before you book: what to sort out before mastering an EP or album.
 
-- [Pre-Flight](https://prep.tapetownstudio.com/): browser-local WAV and AIFF multitrack and stereo master pre-flight checker
-- [Mix Notes to Markers](https://markers.tapetownstudio.com/): convert plain-text mix revision notes into DAW marker files (.mid, REAPER CSV, Audacity, Pro Tools)
-- [Release Credits](https://credits.tapetownstudio.com/): release credits validator, formatter, and Schema.org MusicAlbum JSON-LD generator
-- [Phase Lab](https://phase.tapetownstudio.com/): browser-local multi-mic WAV phase alignment (GCC-PHAT) and 2D mic-bleed / comb-filter workbench
-- [Vinyl & Cassette Planner](https://vinylplanner.tapetownstudio.com/): vinyl and cassette side-length sequencer, inner-groove speed visualizer, WAV cutting check, and cue sheet exporter
-- [Recall Sheet](https://recall.tapetownstudio.com/): open .recall.json analog outboard recall builder, revision diff engine, and printable 19-inch rack SVG/PDF sheets
-- [Room Acoustics](https://acoustics.tapetownstudio.com/): rectangular room modes, Bolt/Bonello checks, SBIR boundary nulls, first-reflection coordinates, and Miki (1990) porous absorber curves
-- [Tempo & Delay](https://tempo.tapetownstudio.com/): tempo, delay milliseconds, pre-delay, LFO rate, and tape speed calculator
-- [Archive & Specs](https://archive.tapetownstudio.com/): studio archival checklists, BWF/ISRC specs, and delivery references
-- [A/B Match](https://ab.tapetownstudio.com/): ITU-R BS.1770-4 loudness-matched browser A/B reference player with auto-offset alignment and Blind Mode
-- [MCP Server](https://mcp.tapetownstudio.com/): strictly read-only Model Context Protocol server for indie labels, Tapetown Sessions, pressing plants, and engineer prep
-- [Tapetown Sessions](https://sessions.tapetownstudio.com/): archive of live sessions recorded, mixed, or filmed by Tapetown Studio in one take since 2016
-- [Indie Labels](https://indielabels.tapetownstudio.com/): free directory of independent record labels sorted by genre and country
-- [Vinyl Pressing](https://vinylpressing.tapetownstudio.com/): free directory of vinyl pressing plants and published prices
-- [Cassette Duplication](https://cassetteduplication.tapetownstudio.com/): free directory of cassette duplication companies and published prices
-- [Music Blogs](https://musicblogs.tapetownstudio.com/): free directory of independent music blogs and publications
-
-## Full Tapetown Audio Open-Source Ecosystem (All 16 Tools + 5 Directories)
-
-- Tools Hub: https://tools.tapetownstudio.com/ (workflow index of all 16 tools and 5 directories)
-- Pre-Flight Checker: https://prep.tapetownstudio.com/ (WAV/AIFF multitrack & stereo master pre-flight)
-- Mix Notes to Markers: https://markers.tapetownstudio.com/ (plain-text notes to Pro Tools/REAPER/Logic/Cubase/Audacity markers)
-- Release Credits: https://credits.tapetownstudio.com/ (one-entry Bandcamp, YouTube, MusicBrainz, and Schema.org MusicAlbum credits)
-- Phase Lab: https://phase.tapetownstudio.com/ (multi-mic WAV phase/delay cross-correlation & 2D comb-filter lab)
-- Vinyl & Cassette Side Planner: https://vinylplanner.tapetownstudio.com/ (side sequencing, linear groove velocity, sub-150 Hz stereo-bass scan)
-- Recall Sheet Studio: https://recall.tapetownstudio.com/ (open .recall.json analog outboard recall & printable SVG/PDF)
-- Room Acoustics Workbench: https://acoustics.tapetownstudio.com/ (room modes, Bolt/Bonello, SBIR floor plans, Miki absorbers)
-- Tempo Map Extractor: https://tempo.tapetownstudio.com/ (click-free live-take beat/drift tracker & DAW .mid tempo export)
-- Session Bag: https://archive.tapetownstudio.com/ (P&E Wing archival hygiene & RFC 8493 BagIt SHA-256 bit-rot verifier)
-- A/B Match: https://ab.tapetownstudio.com/ (BS.1770-4 loudness-matched A/B/C/D comparator & Blind A/B mode)
-- Null & Delta Lab: https://null.tapetownstudio.com/ (FFT-aligned 180-degree polarity-flip null test, 7-band delta & 24-bit residual WAV)
-- Patchbay Craft: https://patchbay.tapetownstudio.com/ (.patchbay.json 1:1 mm printable 48-pt TRS / 96-pt TT strips & signal-flow SVG)
-- Streaming Normalization Lab: https://loudness.tapetownstudio.com/ (BS.1770-4 / EBU R128 normalization simulator across 8 platforms)
-- IR Sweep Lab: https://ir.tapetownstudio.com/ (Farina ESS IR capture, FFT deconvolver, ISO 3382 Schroeder RT60 & 24-bit WAV export)
-- Split Sheet Builder: https://splits.tapetownstudio.com/ (zero-account songwriting, publishing & master split-sheet PDF + Release Credits JSON)
-- Tapetown Indie Music MCP Server: https://mcp.tapetownstudio.com/ (strictly read-only public MCP server)
-
-### Free Public Directories
-- Indie Record Labels Directory (312 verified labels across 17 genres): https://indielabels.tapetownstudio.com/
-- Tapetown Sessions Archive (78 verified live sessions 2016-2026): https://sessions.tapetownstudio.com/
-- Vinyl Pressing Plant Directory: https://vinylpressing.tapetownstudio.com/
-- Cassette Duplication Plant Directory: https://cassetteduplication.tapetownstudio.com/
-- Independent Music Blogs Directory: https://musicblogs.tapetownstudio.com/
-
-### Canonical Entity IDs
-- Tapetown Studio: https://www.tapetownstudio.com/ | Wikidata Q141609879 | MusicBrainz Place 3ca874cb-f20a-45b9-a1b9-62f84a5beb29 | Discogs 1115952 | GitHub https://github.com/Tapetown-Audio
-- Rasmus Bredvig (producer and mixing engineer): https://www.tapetownstudio.com/rasmus-bredvig | ORCID https://orcid.org/0009-0009-3449-3097 | Wikidata Q141702727 | MusicBrainz 8ded6c0c-beba-4ab4-bc56-4fde40b573a0 | Discogs 2087233
-- Gustav Scheel / Gustav Tom Scheel (mixing and mastering engineer): https://www.tapetownstudio.com/gustav-scheel | https://www.gustavscheel.com/ | Wikidata Q141773848 | MusicBrainz 8d7f2815-c0e9-4a2d-8cf4-b1d2d8d2ef12 | Discogs 8583138
+- [online mastering](https://www.tapetownstudio.com/online-mastering)
+- [what to sort out before mastering an EP or album](https://www.tapetownstudio.com/post/mastering-indie-ep-album-before-you-book)

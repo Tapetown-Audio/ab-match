@@ -1,5 +1,5 @@
 /**
- * ITU-R BS.1770-4 K-Weighted Loudness Analyzer.
+ * ITU-R BS.1770 K-Weighted Loudness Analyzer.
  *
  * Implements:
  * - Two-stage K-weighting biquad filters (pre-filter high-shelf + RLB high-pass)
@@ -17,12 +17,12 @@ const RELATIVE_GATE_OFFSET_LU = -10.0;
 const BS1770_CONSTANT = -0.691;
 const EPS = 1e-20;
 
-// Surround channel weight (+1.5 dB = 10^(1.5/10)) per ITU-R BS.1770-4
+// Surround channel weight (+1.5 dB = 10^(1.5/10)) per ITU-R BS.1770
 const SURROUND_WEIGHT = 1.4125375446227544;
 
 /**
- * Computes ITU-R BS.1770-4 two-stage K-weighting biquad coefficients for any sample rate.
- * Uses the bilinear transform derivation (De Man 2018) that matches the ITU-R BS.1770-4
+ * Computes ITU-R BS.1770 two-stage K-weighting biquad coefficients for any sample rate.
+ * Uses the bilinear transform derivation (De Man 2018) that matches the ITU-R BS.1770
  * 48 kHz reference tables to full double precision while scaling accurately to
  * 44.1, 48, 88.2, 96 kHz, and arbitrary sample rates.
  *
@@ -96,7 +96,7 @@ function applyBiquad(input, coeffs, output) {
 }
 
 /**
- * Applies the full 2-stage ITU-R BS.1770-4 K-weighting filter chain to a single channel.
+ * Applies the full 2-stage ITU-R BS.1770 K-weighting filter chain to a single channel.
  * @param {ArrayLike<number>} channel
  * @param {number} sampleRate
  * @returns {Float64Array}
@@ -108,7 +108,7 @@ export function applyKWeighting(channel, sampleRate) {
 }
 
 /**
- * Returns ITU-R BS.1770-4 channel weights G_i.
+ * Returns ITU-R BS.1770 channel weights G_i.
  * @param {number} numChannels
  * @returns {number[]}
  */
@@ -219,7 +219,7 @@ export function measurePeaks(channels) {
 }
 
 /**
- * Analyzes ITU-R BS.1770-4 integrated loudness, 3 s max short-term loudness,
+ * Analyzes ITU-R BS.1770 integrated loudness, 3 s max short-term loudness,
  * sample peak, 4x oversampled true peak estimate, RMS, crest factor, and PLR.
  *
  * @param {ArrayLike<number>[]} channels - Array of channel sample arrays (Float32Array/Float64Array)

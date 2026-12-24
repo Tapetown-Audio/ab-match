@@ -1,6 +1,6 @@
 /**
  * A/B Match Browser Workbench (ab.tapetownstudio.com)
- * Zero-click Web Audio A/B/C/D switcher with ITU-R BS.1770-4 attenuate-only
+ * Zero-click Web Audio A/B/C/D switcher with ITU-R BS.1770 attenuate-only
  * level matching, automatic FFT start-offset alignment, loop regions, and Blind A/B Mode.
  */
 
@@ -461,7 +461,7 @@ async function handleFileSelection(files, startSlotIdx) {
   const fileList = Array.from(files || []).filter(Boolean);
   if (fileList.length === 0) return;
 
-  dom.loadStatus.textContent = "Decoding & measuring ITU-R BS.1770-4 loudness locally...";
+  dom.loadStatus.textContent = "Decoding & measuring ITU-R BS.1770 loudness locally...";
   if (fileList.length === 1) {
     await loadWavFileIntoSlot(fileList[0], startSlotIdx);
   } else {

@@ -1,6 +1,6 @@
 /**
  * @tapetown-audio/ab-match
- * Zero-dependency ITU-R BS.1770-4 K-weighted loudness analyzer, attenuate-only
+ * Zero-dependency ITU-R BS.1770 K-weighted loudness analyzer, attenuate-only
  * level matcher, FFT start-offset aligner, WAV decoder, and Blind A/B helper.
  */
 

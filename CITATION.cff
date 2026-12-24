@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or reference its documentation, please cite it using this metadata."
-title: "ab-match: ITU-R BS.1770-4 Loudness-Matched Browser A/B Reference Player and Library"
-abstract: "Zero-dependency ESM library and browser-local A/B reference workbench implementing ITU-R BS.1770-4 K-weighted integrated loudness across arbitrary sample rates, attenuate-only level matching, FFT cross-correlation start-offset alignment, WAV parsing, and randomized Blind A/B testing."
+title: "ab-match: ITU-R BS.1770 Loudness-Matched Browser A/B Reference Player and Library"
+abstract: "Zero-dependency ESM library and browser-local A/B reference workbench implementing ITU-R BS.1770 K-weighted integrated loudness across arbitrary sample rates, attenuate-only level matching, FFT cross-correlation start-offset alignment, WAV parsing, and randomized Blind A/B testing."
 type: software
 authors:
   - family-names: "Bredvig"
